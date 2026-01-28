@@ -1,0 +1,132 @@
+/* Page background */
+.my-orders-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf3);
+  padding: 40px 15px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Container */
+.my-orders-container {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.my-orders-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+/* Order Card */
+.order-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Header */
+.order-header {
+  border-bottom: 1px dashed #ddd;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.order-header p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Order details */
+.order-card p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #444;
+}
+
+.order-card strong {
+  color: #222;
+}
+
+/* Amount highlight */
+.order-card p:last-of-type {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+/* Footer */
+.order-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Button */
+.view-btn {
+  background: linear-gradient(135deg, #0d6efd, #084298);
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.view-btn:hover {
+  background: linear-gradient(135deg, #084298, #052c65);
+  transform: scale(1.05);
+}
+
+/* Loading */
+.loadings {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 80px;
+  color: #555;
+}
+
+/* Empty orders */
+.my-orders-page h3 {
+  text-align: center;
+  color: #555;
+}
+
+.my-orders-page button {
+  display: block;
+  margin: 15px auto;
+  padding: 10px 22px;
+  background-color: #198754;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.my-orders-page button:hover {
+  background-color: #146c43;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .order-card {
+    padding: 16px;
+  }
+
+  .my-orders-container h2 {
+    font-size: 22px;
+  }
+}

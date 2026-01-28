@@ -1,0 +1,23 @@
+.navbar-nav .nav-link {
+  transition: color 0.3s, transform 0.2s;
+}
+.navbar-nav .nav-link:hover {
+  color: #0d6efd;
+  transform: translateY(-2px);
+}
+.btn-outline-light:hover {
+  background: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+.cart{
+    margin-right: 70px;
+    width: 100px;
+}
+.login{
+    margin-right: 50px;
+    width: 100px;
+}
+
+
+

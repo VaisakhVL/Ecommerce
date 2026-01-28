@@ -1,0 +1,133 @@
+Container
+.detail-container {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c2c2c;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  transition: 0.3s ease;
+}
+
+/* Product Image Box */
+.product-image {
+  width: 100%;
+  height: 420px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease-in-out;
+}
+
+.product-image img:hover {
+  transform: scale(1.1);
+}
+
+/* Buttons */
+.btn {
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #007bff, #0056d2);
+  border: none;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0056d2, #0041a8);
+  transform: translateY(-2px);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #ff9f00, #ff6a00);
+  border: none;
+  color: #fff;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, #ff6a00, #e65c00);
+  transform: translateY(-2px);
+}
+
+/* Product Details */
+.product-details {
+  padding: 15px;
+}
+
+.product-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.price-section {
+  margin: 15px 0;
+}
+
+.current-price {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.old-price {
+  font-size: 18px;
+  color: #888;
+  margin-left: 12px;
+}
+
+.discount {
+  font-size: 16px;
+  font-weight: bold;
+  color: #d32f2f;
+  margin-left: 10px;
+}
+
+/* Description */
+.product-details p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.product-details b {
+  color: #444;
+}
+
+/* Hover effect on container */
+.detail-container:hover {
+  transform: scale(1.01);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .detail-container {
+    padding: 15px;
+  }
+  .product-image {
+    height: 280px;
+  }
+  .product-title {
+    font-size: 22px;
+  }
+  .current-price {
+    font-size: 24px;
+  }
+}

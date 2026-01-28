@@ -1,0 +1,51 @@
+/* ===== Layout ===== */
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+/* ===== Content ===== */
+.content {
+  flex: 1;
+  padding: 20px;
+  overflow: hidden; /* IMPORTANT */
+}
+
+/* ===== TABLE SCROLL FIX ===== */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Force horizontal scrolling */
+.product-table {
+  min-width: 1000px; /* MUST be larger than screen */
+  border-collapse: collapse;
+  background: #fff;
+}
+
+/* ===== Table ===== */
+.product-table th,
+.product-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.product-table th {
+  background: #222;
+  color: white;
+}
+@media (max-width: 768px) {
+  .product-table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-table {
+    min-width: 800px;
+  }
+}

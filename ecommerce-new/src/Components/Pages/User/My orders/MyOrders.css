@@ -1,0 +1,27 @@
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background: #f4f6f8;
+}
+
+.order-card {
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.no-data {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+}

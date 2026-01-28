@@ -1,0 +1,113 @@
+ 
+/* ===== Layout ===== */
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+
+
+/* ===== Content ===== */
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* ===== User Card ===== */
+.user-detail-container {
+  display: flex;
+  justify-content: center;
+}
+
+.user-detail-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.user-detail-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.user-detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.back-btn-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.back-btn {
+  text-decoration: none;
+  background: #00d1b2;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.back-btn:hover {
+  background: #00b39a;
+}
+
+/* ===== States ===== */
+.loading,
+.error-message {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 16px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 15px;
+  }
+
+  .sidebar li {
+    margin: 0;
+  }
+
+  .content {
+    padding: 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .sidebar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .user-detail-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .user-detail-card {
+    padding: 20px;
+  }
+}
+

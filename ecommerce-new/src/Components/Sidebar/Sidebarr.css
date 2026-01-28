@@ -1,0 +1,111 @@
+/* .sidebar {
+  width: 220px;
+  background: #1e1e2f;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  height: 100vh;
+}
+
+.sidebar .logo {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+  margin: 5px 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background: #343451;
+} */
+
+/* ===== Sidebar Container ===== */
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background-color: #212529;
+  color: #ffffff;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ===== Logo ===== */
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* ===== Menu ===== */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul a {
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ===== Menu Item ===== */
+.sidebar ul li {
+  padding: 12px 15px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+/* Hover */
+.sidebar ul li:hover {
+  background-color: #343a40;
+}
+
+/* ===== Logout Button ===== */
+.btn-btn-danger {
+  width: 100%;
+  background-color: #dc3545;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Button hover */
+.btn-btn-danger:hover {
+  background-color: #c82333;
+}
+
+/* Remove link underline on button */
+.sidebar ul a:last-child {
+  margin-top: 20px;
+}
+
+/* ===== Active Link (Optional) ===== */
+.sidebar ul a.active li {
+  background-color: #495057;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+}
