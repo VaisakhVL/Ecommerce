@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import "./Viewproduct.css";
+import "./ViewProduct.css";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import Sidebarr from "../../../Sidebar/Sidebarr";
