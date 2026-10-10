@@ -1,111 +1,148 @@
-/* .sidebar {
-  width: 220px;
-  background: #1e1e2f;
-  color: #fff;
+/* ===================================================
+   ADMIN SIDEBAR — UNIFIED DARK LUXURY THEME
+   =================================================== */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 24px 16px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
-  height: 100vh;
+  transition: all 0.3s ease;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
 }
 
-.sidebar .logo {
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.sidebar ul {
-  list-style: none;
-  padding: 0;
-}
-
-.sidebar ul li {
-  padding: 10px;
-  margin: 5px 0;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: 0.3s;
-}
-
-.sidebar ul li:hover,
-.sidebar ul li.active {
-  background: #343451;
-} */
-
-/* ===== Sidebar Container ===== */
-.sidebar {
-  width: 240px;
-  min-height: 100vh;
-  background-color: #212529;
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: #ffffff;
-  padding: 20px;
-  box-sizing: border-box;
+  padding: 8px 12px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
 }
 
-/* ===== Logo ===== */
-.logo {
-  text-align: center;
-  margin-bottom: 30px;
-  font-size: 20px;
-  font-weight: bold;
+.sidebar-brand i {
+  font-size: 1.4rem;
+  color: #3b82f6 !important;
 }
 
-/* ===== Menu ===== */
-.sidebar ul {
+.sidebar-menu {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
 }
 
-.sidebar ul a {
+.sidebar-menu a {
   text-decoration: none;
-  color: #ffffff;
+  color: #94a3b8;
   display: block;
-  margin-bottom: 10px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
 }
 
-/* ===== Menu Item ===== */
-.sidebar ul li {
-  padding: 12px 15px;
-  border-radius: 6px;
-  transition: background 0.3s;
+.sidebar-menu li {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
 }
 
-/* Hover */
-.sidebar ul li:hover {
-  background-color: #343a40;
+.sidebar-menu li i {
+  font-size: 1.15rem;
+  width: 22px;
+  text-align: center;
+  color: #64748b;
+  transition: color 0.2s ease;
 }
 
-/* ===== Logout Button ===== */
-.btn-btn-danger {
-  width: 100%;
-  background-color: #dc3545;
+.sidebar-menu a:hover {
   color: #ffffff;
-  border: none;
-  padding: 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
 }
 
-/* Button hover */
-.btn-btn-danger:hover {
-  background-color: #c82333;
+.sidebar-menu a:hover li {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
 }
 
-/* Remove link underline on button */
-.sidebar ul a:last-child {
-  margin-top: 20px;
+.sidebar-menu a:hover li i {
+  color: #60a5fa;
 }
 
-/* ===== Active Link (Optional) ===== */
-.sidebar ul a.active li {
-  background-color: #495057;
+.sidebar-menu a.active li {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(99, 102, 241, 0.2));
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #60a5fa;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
+.sidebar-menu a.active li i {
+  color: #60a5fa;
+}
+
+.logout-nav-item {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+}
+
+.logout-nav-item li {
+  color: #f87171 !important;
+}
+
+.logout-nav-item li i {
+  color: #f87171 !important;
+}
+
+.logout-nav-item:hover li {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #ef4444 !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
   .sidebar {
     width: 100%;
     min-height: auto;
+    padding: 16px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .sidebar-menu li {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .logout-nav-item {
+    margin-top: 0;
+    border-top: none;
+    padding-top: 0;
   }
 }

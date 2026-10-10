@@ -1,113 +1,44 @@
- 
-/* ===== Layout ===== */
-.admin-container {
-  display: flex;
-  min-height: 100vh;
-  background: #f4f6f8;
-}
+/* ===================================================
+   ADMIN USER DETAILS — DATA TABLE & AVATARS
+   =================================================== */
 
-
-
-/* ===== Content ===== */
-.content {
-  flex: 1;
-  padding: 20px;
-}
-
-/* ===== User Card ===== */
-.user-detail-container {
-  display: flex;
-  justify-content: center;
-}
-
-.user-detail-card {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  width: 100%;
-  max-width: 500px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.user-detail-card h2 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.user-detail-row {
+.admin-customers-header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.back-btn-container {
-  margin-top: 20px;
-  text-align: center;
+.user-detail-container {
+  width: 100%;
 }
 
-.back-btn {
-  text-decoration: none;
-  background: #00d1b2;
-  color: white;
-  padding: 8px 14px;
-  border-radius: 6px;
+.user-avatar-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.back-btn:hover {
-  background: #00b39a;
+.user-avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
 }
 
-/* ===== States ===== */
-.loading,
-.error-message {
-  text-align: center;
-  margin-top: 40px;
-  font-size: 16px;
+.address-cell {
+  max-width: 250px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
-/* ================= RESPONSIVE ================= */
-
-/* Tablet */
-@media (max-width: 768px) {
-  .admin-container {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .sidebar ul {
-    display: flex;
-    gap: 15px;
-  }
-
-  .sidebar li {
-    margin: 0;
-  }
-
-  .content {
-    padding: 15px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-  .sidebar ul {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .user-detail-row {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .user-detail-card {
-    padding: 20px;
-  }
-}
-

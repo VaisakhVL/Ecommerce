@@ -47,16 +47,23 @@ function Loginpage() {
     if (validateForm()) {
       console.log('Form Submitted', formData);
 
-      axios.post('http://127.0.0.1:5000/users', formData).then((result) => {
-        console.log(result);
-        if (result.status === 200) {
-          alert(result.data.message);
-          navigate("/home");
-          localStorage.setItem("id", result.data.data._id)
-        }
-      });
+      axios
+        .post('http://127.0.0.1:5000/users', formData)
+        .then((result) => {
+          if (result.status === 200 && result.data?.data?._id) {
+            alert(result.data.message || 'Login successful');
+            localStorage.setItem("id", result.data.data._id);
+            navigate("/home");
+          } else {
+            alert(result.data.message || 'Login failed');
+          }
+        })
+        .catch((err) => {
+          alert(err.response?.data?.message || 'Login failed');
+        });
     }
   };
+
 
   return (
 

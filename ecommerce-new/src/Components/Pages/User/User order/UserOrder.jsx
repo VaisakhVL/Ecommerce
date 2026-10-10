@@ -34,58 +34,106 @@ function UserOrder() {
         fetchOrders();
     }, []);
 
-    if(loading){
-        return <div className='loadings'>Loading your orders...</div>
-    }
-
-    if(orders.length == 0){
-        return(
-            <div className='loading'>
-                <h3>You have no orders yet.</h3>
-                <button onClick={() => navigate("/home")}>Start Shopping</button>
+    if (loading) {
+        return (
+            <div className='my-orders-page'>
+                <div className='my-orders-container text-center py-5'>
+                    <div className="spinner-border text-primary" role="status"></div>
+                    <p className="mt-3 text-muted">Loading your orders...</p>
+                </div>
             </div>
         );
     }
+
+    if (orders.length === 0) {
+        return (
+            <div className='my-orders-page'>
+                <div className='my-orders-container'>
+                    <div className="empty-orders-card">
+                        <div className="empty-order-icon">
+                            <i className="bi bi-box2"></i>
+                        </div>
+                        <h3>No Orders Found</h3>
+                        <p>You haven't placed any orders yet. Discover our latest collections!</p>
+                        <button className="start-order-btn" onClick={() => navigate("/Userproduct")}>
+                            <i className="bi bi-bag-check-fill me-2"></i> Start Shopping
+                        </button>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className='my-orders-page'>
             <div className='my-orders-container'>
-                <h2>MY ORDERS</h2>
-                {orders.map((order) => (
-                    <div className='order-card' key={order?._id}>
-                        <div className='order-header'>
-                            <p>
-                                <strong>Order ID:</strong> {order?._id}
-                            </p>
-                        </div>
+                <div className="orders-page-header">
+                    <h2>
+                        <i className="bi bi-receipt-cutoff me-2 text-primary"></i> Order History
+                    </h2>
+                    <p className="orders-page-sub">Track, view, and manage your past purchases</p>
+                </div>
 
-                        <p>
-                            <strong>Product Name:</strong>
-                            {order?.productId?.ProductName}
-                        </p>
-                        <p>
-                            <strong>Category:</strong>{order?.productId?.Category}
-                        </p>
-                        <p>
-                            <strong>Address:</strong> {order?.userId?.Address}
-                        </p>
+                <div className="orders-list">
+                    {orders.map((order) => {
+                        const product = order?.productId || {};
+                        return (
+                            <div className='order-card' key={order?._id}>
+                                <div className='order-header'>
+                                    <div className="order-id-group">
+                                        <span className="order-id-label">ORDER ID</span>
+                                        <span className="order-id-code">#{order?._id?.slice(-8).toUpperCase()}</span>
+                                    </div>
+                                    <span className="order-status-badge">
+                                        <i className="bi bi-patch-check-fill me-1"></i> Confirmed
+                                    </span>
+                                </div>
 
-                        <p>
-                            <strong>Total Amount:</strong> ₹{order?.amount}
-                        </p>
+                                <div className="order-card-body">
+                                    <div className="order-product-info">
+                                        {product.image ? (
+                                            <img
+                                                src={`http://127.0.0.1:5000/${product.image.filename}`}
+                                                alt={product.ProductName}
+                                                className="order-prod-thumb"
+                                            />
+                                        ) : (
+                                            <div className="order-prod-thumb placeholder">
+                                                <i className="bi bi-image text-muted"></i>
+                                            </div>
+                                        )}
 
-                        <div className='order-footer'>
-                            <button className='view-btn' onClick={() =>navigate(`/vieworders/${order?._id}`)}>
-                                View Details
-                            </button>
-                        </div>
-                    </div>
+                                        <div className="order-prod-meta">
+                                            <span className="badge bg-light text-dark mb-1">{product.Category || 'General'}</span>
+                                            <h4 className="order-prod-name">{product.ProductName || 'Product'}</h4>
+                                            <p className="order-address-text">
+                                                <i className="bi bi-geo-alt me-1 text-muted"></i>
+                                                {order?.userId?.Address || 'Standard Delivery Address'}
+                                            </p>
+                                        </div>
+                                    </div>
 
-                ))}
+                                    <div className="order-card-right">
+                                        <div className="order-amount-box">
+                                            <span className="amount-label">Total Amount</span>
+                                            <span className="amount-val">₹{Number(order?.amount || 0).toLocaleString('en-IN')}</span>
+                                        </div>
+
+                                        <button
+                                            className='view-details-btn'
+                                            onClick={() => navigate(`/vieworders/${order?._id}`)}
+                                        >
+                                            View Details <i className="bi bi-arrow-right ms-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
             </div>
-
         </div>
-
-    )
+    );
 }
 
 export default UserOrder

@@ -1,23 +1,39 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import "./Sidebarr.css"
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import "./Sidebarr.css";
+
 function Sidebarr() {
+  const location = useLocation();
+
   return (
-    <div>
-         <aside className="sidebar">
-        <h2 className="logo">🛍️ ShopAdmin</h2>
-        <ul>
-           <Link to="/dashboard" ><li>Dashboard</li></Link>
-          <Link to="/viewproduct"><li>View all products</li></Link>
-          <Link to='/addproduct'><li>Add products</li></Link>
-         <Link to="/Userdetails"> <li>View all users</li></Link>
-         <Link to = "/Myorders"><li>View all orders</li></Link>
-         <Link to ="/admin"><li><button className='btn-btn-danger'>Logout</button></li></Link>
-        
-        </ul>
-      </aside>
-    </div>
-  )
+    <aside className="sidebar">
+      <div className="sidebar-brand">
+        <i className="bi bi-shield-lock-fill text-primary me-2"></i>
+        <span>ShopAdmin</span>
+      </div>
+
+      <ul className="sidebar-menu">
+        <Link to="/dashboard" className={location.pathname.toLowerCase() === "/dashboard" ? "active" : ""}>
+          <li><i className="bi bi-grid-1x2-fill"></i> Dashboard</li>
+        </Link>
+        <Link to="/viewproduct" className={location.pathname === "/viewproduct" ? "active" : ""}>
+          <li><i className="bi bi-boxes"></i> Inventory</li>
+        </Link>
+        <Link to="/addproduct" className={location.pathname === "/addproduct" ? "active" : ""}>
+          <li><i className="bi bi-plus-circle-fill"></i> Add Product</li>
+        </Link>
+        <Link to="/Userdetails" className={location.pathname === "/Userdetails" ? "active" : ""}>
+          <li><i className="bi bi-people-fill"></i> Customers</li>
+        </Link>
+        <Link to="/Myorders" className={location.pathname === "/Myorders" ? "active" : ""}>
+          <li><i className="bi bi-receipt"></i> Orders</li>
+        </Link>
+        <Link to="/admin" className="logout-nav-item">
+          <li><i className="bi bi-box-arrow-right"></i> Sign Out</li>
+        </Link>
+      </ul>
+    </aside>
+  );
 }
 
-export default Sidebarr
+export default Sidebarr;

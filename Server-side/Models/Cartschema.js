@@ -22,19 +22,6 @@ const cartSchema = new mongoose.Schema({
         type: Number,
         required: true,
     },
-}
+}, { timestamps: true });
 
-    // totalPrice:{
-    //     type:Number,
-    //     default:0,
-    // },
-
-    // totalItems:{
-    //     type:Number,
-    //     default:0,
-    // },
-
-    // {timestamps:true}
-);
-
-module.exports = new mongoose.model("Cart", cartSchema);
+module.exports = mongoose.model("Cart", cartSchema);

@@ -1,51 +1,249 @@
-/* ===== Layout ===== */
-.admin-container {
+/* ===================================================
+   ADMIN VIEW PRODUCTS — MODERN DATA TABLE
+   =================================================== */
+
+.admin-inventory-header {
   display: flex;
-  min-height: 100vh;
-  background: #f4f6f8;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-/* ===== Content ===== */
-.content {
+.admin-subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.6px;
+  display: block;
+}
+
+.admin-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.btn-add-product {
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-add-product:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+}
+
+/* Toolbar Card */
+.admin-toolbar-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.search-bar-wrap {
+  position: relative;
   flex: 1;
-  padding: 20px;
-  overflow: hidden; /* IMPORTANT */
+  min-width: 260px;
 }
 
-/* ===== TABLE SCROLL FIX ===== */
-.table-wrapper {
+.search-bar-wrap .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.admin-search-input {
   width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: #f8fafc;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.admin-search-input:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+}
+
+.admin-filter-select {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: #f8fafc;
+  outline: none;
+  color: #334155;
+  cursor: pointer;
+}
+
+/* Table Wrapper */
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
   overflow-x: auto;
-  overflow-y: hidden;
 }
 
-/* Force horizontal scrolling */
 .product-table {
-  min-width: 1000px; /* MUST be larger than screen */
+  width: 100%;
   border-collapse: collapse;
-  background: #fff;
-}
-
-/* ===== Table ===== */
-.product-table th,
-.product-table td {
-  border: 1px solid #ddd;
-  padding: 12px;
-  text-align: center;
+  min-width: 720px;
 }
 
 .product-table th {
-  background: #222;
-  color: white;
-}
-@media (max-width: 768px) {
-  .product-table {
-    min-width: 900px;
-  }
+  background: #f8fafc;
+  padding: 14px 18px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-@media (max-width: 480px) {
-  .product-table {
-    min-width: 800px;
-  }
+.product-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+.product-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Product Cell */
+.table-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.table-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.product-cell-name {
+  color: #0f172a;
+  font-size: 0.92rem;
+}
+
+.table-category-pill {
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.table-price {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.stock-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stock-badge.in-stock {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.stock-badge.out-of-stock {
+  background: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fecaca;
+}
+
+/* Actions */
+.table-action-buttons {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.table-action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.table-action-btn.view {
+  color: #3b82f6;
+}
+
+.table-action-btn.view:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.table-action-btn.edit {
+  color: #f59e0b;
+}
+
+.table-action-btn.edit:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
 }

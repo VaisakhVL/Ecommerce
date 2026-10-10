@@ -1,53 +1,70 @@
 const cart = require("../Models/Cartschema");
 
 const saveCart = async (req, res) => {
-     const findCarts = await cart.findOne({
-             productId: req.body.productId,
-               userId: req.body.userId
-        });
-         
-        if(findCarts){
-            res.json({
-                status:404,
-                message:"Cart already existing "
-            })
-        }else{
     try {
-        const cartsSave = new cart({
-            productId: req.body.productId,
-            userId: req.body.userId,
-            quantity: req.body.quantity,
-            price: req.body.price
+        const { productId, userId, quantity, price } = req.body;
+
+        if (!productId || !userId) {
+            return res.status(400).json({
+                status: 400,
+                message: "productId and userId are required"
+            });
+        }
+
+        const findCarts = await cart.findOne({
+            productId: productId,
+            userId: userId
         });
 
-    const cartSaving = await cartsSave.save();
-        res.json({
+        if (findCarts) {
+            // Update quantity if already existing in cart
+            findCarts.quantity = (findCarts.quantity || 1) + (Number(quantity) || 1);
+            if (price) findCarts.price = Number(price);
+            const updated = await findCarts.save();
+            return res.status(200).json({
+                success: true,
+                status: 200,
+                message: "Cart updated successfully",
+                data: updated
+            });
+        }
+
+        const cartsSave = new cart({
+            productId: productId,
+            userId: userId,
+            quantity: Number(quantity) || 1,
+            price: Number(price) || 0
+        });
+
+        const cartSaving = await cartsSave.save();
+        return res.status(200).json({
             success: true,
             status: 200,
             message: "Your cart saved successfully",
             data: cartSaving
         });
-    }catch (err) {
-        res.json({
+    } catch (err) {
+        console.error('Error saving cart:', err);
+        return res.status(500).json({
             status: 500,
             message: 'Error saving cart',
             error: err.message
         });
     }
-    } 
 };
 
 const fetchCart = async (req, res) => {
     try {
         const findAllCarts = await cart.find({ userId: req.params.id }).populate("productId");
 
-        res.json({
+        return res.status(200).json({
             status: 200,
             message: "Cart items fetched successfully",
-            data: findAllCarts
+            data: findAllCarts || []
         });
     } catch (err) {
-        res.json({
+        console.error('Error fetching carts:', err);
+        return res.status(500).json({
             status: 500,
             message: 'Error fetching carts',
             error: err.message
@@ -57,27 +74,29 @@ const fetchCart = async (req, res) => {
 
 const removeCart = async (req, res) => {
     try {
-        const {cartId} = req.params;
-        const removeOneCarts = await cart.findByIdAndDelete({'_id':cartId});
+        const { cartId } = req.params;
+        const removeOneCarts = await cart.findByIdAndDelete(cartId);
 
-        res.json({
+        if (!removeOneCarts) {
+            return res.status(404).json({
+                status: 404,
+                message: 'Cart item not found'
+            });
+        }
+
+        return res.status(200).json({
             status: 200,
             message: 'Cart deleted successfully',
             data: removeOneCarts
         });
     } catch (err) {
-        res.json({
+        console.error('Error deleting cart:', err);
+        return res.status(500).json({
             status: 500,
-            message: "Error deleted carts",
+            message: "Error deleting carts",
             error: err.message
         });
     }
 };
 
-
-
-
-
-
-
-module.exports = { saveCart, fetchCart, removeCart }
+module.exports = { saveCart, fetchCart, removeCart };

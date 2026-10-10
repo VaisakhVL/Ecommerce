@@ -106,53 +106,65 @@ function Registerpage() {
   return (
     <div className="register-container">
       <form className="register-form" onSubmit={handleSubmit}>
+        <div className="register-brand-badge">
+          <i className="bi bi-person-plus-fill"></i>
+        </div>
         <h2>Create an Account</h2>
+        <p className="register-subtext">Join thousands of happy shoppers today</p>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Full Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-        {errors.name && <p className="error-text">{errors.name}</p>}
+        <div className="input-group-custom">
+          <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
+          {errors.name && <p className="error-text">{errors.name}</p>}
+        </div>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email Address"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-        {errors.email && <p className="error-text">{errors.email}</p>}
+        <div className="input-group-custom">
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+          {errors.email && <p className="error-text">{errors.email}</p>}
+        </div>
 
-        <input
-          type="tel"
-          name="phone"
-          placeholder="Phone Number"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-        />
-        {errors.phone && <p className="error-text">{errors.phone}</p>}
+        <div className="input-group-custom">
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Phone Number (10 Digits)"
+            value={formData.phone}
+            onChange={handleChange}
+            required
+          />
+          {errors.phone && <p className="error-text">{errors.phone}</p>}
+        </div>
 
-        <input
-          type="text"
-          name="address"
-          placeholder="Address"
-          value={formData.address}
-          onChange={handleChange}
-          required
-        />
-        {errors.address && <p className="error-text">{errors.address}</p>}
+        <div className="input-group-custom">
+          <input
+            type="text"
+            name="address"
+            placeholder="Delivery Address"
+            value={formData.address}
+            onChange={handleChange}
+            required
+          />
+          {errors.address && <p className="error-text">{errors.address}</p>}
+        </div>
 
-        <div className="password-field">
+        <div className="input-group-custom password-field">
           <input
             type={showPassword ? "text" : "password"}
             name="password"
-            placeholder="Password"
+            placeholder="Password (min. 6 chars)"
             value={formData.password}
             onChange={handleChange}
             required
@@ -160,13 +172,14 @@ function Registerpage() {
           <span
             className="eye-icon"
             onClick={() => setShowPassword(!showPassword)}
+            title={showPassword ? "Hide password" : "Show password"}
           >
-            <i className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`}></i>
+            <i className={`bi ${showPassword ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
           </span>
+          {errors.password && <p className="error-text">{errors.password}</p>}
         </div>
-        {errors.password && <p className="error-text">{errors.password}</p>}
 
-        <div className="password-field">
+        <div className="input-group-custom password-field">
           <input
             type={showConfirm ? "text" : "password"}
             name="confirmPassword"
@@ -178,24 +191,23 @@ function Registerpage() {
           <span
             className="eye-icon"
             onClick={() => setShowConfirm(!showConfirm)}
+            title={showConfirm ? "Hide password" : "Show password"}
           >
-            <i className={`fa-solid ${showConfirm ? "fa-eye-slash" : "fa-eye"}`}></i>
+            <i className={`bi ${showConfirm ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
           </span>
+          {errors.confirmPassword && (
+            <p className="error-text">{errors.confirmPassword}</p>
+          )}
         </div>
-        {errors.confirmPassword && (
-          <p className="error-text">{errors.confirmPassword}</p>
-        )}
 
-        <button type="submit">Register</button>
+        <button type="submit" className="register-submit-btn">
+          Create Account <i className="bi bi-arrow-right ms-2"></i>
+        </button>
 
         <p className="login-text">
-          Already have an account?{" "}
-          <Link to="/login">Login</Link>
+          Already have an account? <Link to="/login">Sign In</Link>
         </p>
       </form>
-
-
-      
     </div>
   );
 }

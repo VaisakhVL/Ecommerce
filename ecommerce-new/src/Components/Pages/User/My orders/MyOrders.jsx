@@ -39,55 +39,72 @@ function MyOrders() {
 
       {/* Content */}
       <div className="content">
-        <h2 className="admin-title">My Orders</h2>
+        <div className="admin-orders-header">
+          <div>
+            <span className="admin-subtitle">Order Fulfillment</span>
+            <h2 className="admin-title">Customer Orders</h2>
+          </div>
+          <span className="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-bold">
+            Total Orders: {orders.length}
+          </span>
+        </div>
 
         {orders.length === 0 ? (
-          <p className="no-data">No orders found</p>
+          <div className="no-data py-5 text-center text-muted bg-white rounded-4 border">
+            <i className="bi bi-box2 display-5 d-block mb-2 text-secondary"></i>
+            No customer orders placed yet.
+          </div>
         ) : (
-          orders.map((order) => (
-            <div className="order-card" key={order._id}>
-              <div className="order-header">
-                <p>
-                  <strong>Order ID:</strong> {order._id}
-                </p>
-              </div>
-
-              <p>
-                <strong>Date:</strong>{" "}
-                {order.createdAt
-                  ? new Date(order.createdAt).toLocaleDateString()
-                  : "N/A"}
-              </p>
-
-              <p>
-                <strong>Product Name:</strong>{" "}
-                {order.productId?.ProductName}
-              </p>
-
-              <p>
-                <strong>Category:</strong>{" "}
-                {order.productId?.Category}
-              </p>
-
-              <p>
-                <strong>Address:</strong>{" "}
-                {order.userId?.Address}
-              </p>
-
-              <p>
-                <strong>Total Amount:</strong> ₹{order.amount}
-              </p>
-
-              <div className="order-footer">
-                <button
-                  className="view-btn"
-                  onClick={() => navigate(`/Adminorder/${order._id}`)}
-                >
-                  View Details
-                </button>
-              </div>
-            </div>
-          ))
+          <div className="table-wrapper">
+            <table className="product-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Product Item</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th className="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((order) => (
+                  <tr key={order._id}>
+                    <td>
+                      <code className="text-dark fw-bold">#{order._id.slice(-8).toUpperCase()}</code>
+                    </td>
+                    <td>
+                      <strong className="d-block text-dark">{order.userId?.FullName || order.userId?.name || "Customer"}</strong>
+                      <small className="text-muted">{order.userId?.PhoneNumber || "No phone"}</small>
+                    </td>
+                    <td>
+                      <span className="fw-medium text-dark">{order.productId?.ProductName || "Item"}</span>
+                    </td>
+                    <td>
+                      <span className="table-category-pill">{order.productId?.Category || "General"}</span>
+                    </td>
+                    <td>
+                      <strong className="text-dark">₹{Number(order.amount || 0).toLocaleString("en-IN")}</strong>
+                    </td>
+                    <td>
+                      <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill">
+                        <i className="bi bi-check-circle-fill me-1"></i> Received
+                      </span>
+                    </td>
+                    <td className="text-end">
+                      <button
+                        className="btn btn-outline-primary btn-sm px-3 rounded-pill fw-semibold"
+                        onClick={() => navigate(`/Adminorder/${order._id}`)}
+                      >
+                        Details <i className="bi bi-chevron-right ms-1"></i>
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

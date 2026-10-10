@@ -1,68 +1,185 @@
-.footer {
-  background-color: #111827; /* Dark background */
-  color: white;
-  padding: 40px 20px;
+/* ===================================================
+   FOOTER — MODERN LUXURY DARK THEME
+   =================================================== */
+
+.footer-luxury {
+  background: #090d16;
+  color: #94a3b8;
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.footer-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  max-width: 1100px;
+/* Trust Perks Strip */
+.footer-perks-strip {
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 24px 20px;
+}
+
+.perks-container {
+  max-width: 1180px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
-.footer-section {
-  flex: 1 1 250px;
-  margin: 10px;
-  
+.perk-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.footer-section h3 {
+.perk-box i {
+  font-size: 1.8rem;
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.perk-box strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.perk-box span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Main Container */
+.footer-main-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 50px 20px 30px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+
+.footer-brand i {
   font-size: 1.5rem;
-  margin-bottom: 10px;
-  font-size: 50px;
-  box-shadow: 0 4px 8px rgba(221, 213, 210, 0.2)
+  color: #3b82f6 !important;
 }
 
-.footer-section h4 {
-  margin-bottom: 10px;
-  font-size: 1.2rem;
-  color: #93c5fd;
-  
+.footer-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  margin-bottom: 20px;
+  max-width: 320px;
 }
 
-.footer-section p,
-.footer-section a {
-  font-size: 0.95rem;
-  color: #e5e7eb;
+.footer-social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social-links a {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.2s ease;
   text-decoration: none;
 }
 
-.footer-section a:hover {
-  color: #60a5fa;
+.footer-social-links a:hover {
+  background: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-.footer-bottom {
-  text-align: center;
-  margin-top: 20px;
-  border-top: 1px solid #333;
-  padding-top: 15px;
+.footer-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 16px;
+}
+
+.footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav-list li a {
+  color: #94a3b8;
+  text-decoration: none;
   font-size: 0.9rem;
-  color: #9ca3af;
-}
-.social-icons {
-  margin-top: 15px;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
 }
 
-.social-icons a {
-  color: #e5e7eb;
-  font-size: 1.5rem;
-  margin-right: 15px;
-  transition: color 0.3s ease;
+.footer-nav-list li a:hover {
+  color: #60a5fa;
+  transform: translateX(3px);
 }
 
-.social-icons a:hover {
-  color: #60a5fa; /* Light blue hover */
+.footer-contact-info p {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
 }
 
+/* Copyright Bar */
+.footer-copyright-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.footer-copyright-bar p {
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .perks-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-main-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .perks-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .footer-main-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 36px 16px 20px;
+  }
+}

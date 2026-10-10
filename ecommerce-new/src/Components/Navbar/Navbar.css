@@ -1,23 +1,382 @@
-.navbar-nav .nav-link {
-  transition: color 0.3s, transform 0.2s;
-}
-.navbar-nav .nav-link:hover {
-  color: #0d6efd;
-  transform: translateY(-2px);
-}
-.btn-outline-light:hover {
-  background: #0d6efd;
-  color: white;
-  border-color: #0d6efd;
-}
-.cart{
-    margin-right: 70px;
-    width: 100px;
-}
-.login{
-    margin-right: 50px;
-    width: 100px;
+/* ===================================================
+   NAVBAR — MODERN LUXURY & ALIGNED AESTHETIC
+   =================================================== */
+
+.navbar-wrapper {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
 }
 
+.luxury-navbar {
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 0;
+}
 
+.navbar-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
 
+/* ===================================================
+   BRAND LOGO
+   =================================================== */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover {
+  transform: translateY(-1px);
+}
+
+.brand-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+.brand-text-group {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.brand-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.8px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+/* ===================================================
+   HAMBURGER TOGGLE (MOBILE)
+   =================================================== */
+
+.navbar-toggle-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 42px;
+  height: 40px;
+  transition: all 0.2s ease;
+}
+
+.navbar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.hamburger-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: #f1f5f9;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.navbar-toggle-btn.open .hamburger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-toggle-btn.open .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle-btn.open .hamburger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===================================================
+   NAVIGATION DRAWER & LINKS (DESKTOP)
+   =================================================== */
+
+.navbar-menu-drawer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  margin-left: 36px;
+}
+
+.nav-links-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 4px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #94a3b8 !important;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.nav-link-icon {
+  font-size: 1rem;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.nav-link:hover .nav-link-icon {
+  color: #60a5fa;
+}
+
+.nav-link.active {
+  color: #ffffff !important;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.nav-link.active .nav-link-icon {
+  color: #60a5fa;
+}
+
+.active-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* ===================================================
+   RIGHT ACTIONS (CART & LOGOUT)
+   =================================================== */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Cart Button */
+.cart-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+.cart-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-icon-wrapper i {
+  font-size: 1.15rem;
+  color: #f59e0b;
+}
+
+.cart-badge-pill {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0f172a;
+}
+
+.cart-action-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+  transform: translateY(-1px);
+}
+
+.cart-action-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+}
+
+/* Logout Button */
+.logout-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b82f6, #4f46e5);
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 42px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  box-sizing: border-box;
+}
+
+.logout-action-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #4338ca);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+}
+
+.logout-action-btn:active {
+  transform: translateY(0);
+}
+
+/* ===================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   =================================================== */
+
+@media (max-width: 991px) {
+  .navbar-container {
+    padding: 12px 16px;
+  }
+
+  .navbar-toggle-btn {
+    display: flex;
+  }
+
+  .navbar-menu-drawer {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    margin-left: 0;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 0 0 20px 20px;
+    animation: drawerSlideDown 0.25s ease-out forwards;
+  }
+
+  @keyframes drawerSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .navbar-menu-drawer.show {
+    display: flex;
+  }
+
+  .nav-links-list {
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cart-action-btn,
+  .logout-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

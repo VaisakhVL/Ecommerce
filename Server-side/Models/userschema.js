@@ -21,8 +21,6 @@ const userSchema = new mongoose.Schema({
         type : String,
         required:true,
     }
-    
+}, { timestamps: true });
 
-});
-
-module.exports = new mongoose.model('users',userSchema)
+module.exports = mongoose.model('users', userSchema);

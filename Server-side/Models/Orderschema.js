@@ -17,8 +17,6 @@ const orderSchema = new mongoose.Schema({
         type:Number,
         required:true
     }
+}, { timestamps: true });
 
-});
-
-module.exports = new mongoose.model('orders',orderSchema)
-
+module.exports = mongoose.model('orders', orderSchema);

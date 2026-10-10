@@ -1,117 +1,98 @@
-/* ===== Layout ===== */
-.admin-container {
-  display: flex;
-  min-height: 100vh;
-  background: #f4f6f8;
-}
+/* ===================================================
+   EDIT PRODUCT — ADMIN FORM
+   =================================================== */
 
-/* ===== Sidebar ===== */
-.sidebar {
-  width: 230px;
-  background: #111;
-  color: white;
-  padding: 20px;
-}
-
-.logo {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.sidebar ul {
-  list-style: none;
-  padding: 0;
-}
-
-.sidebar li {
-  margin: 15px 0;
-}
-
-.sidebar a {
-  color: white;
-  text-decoration: none;
-}
-
-.sidebar a:hover,
-.sidebar .active a {
-  color: #00d1b2;
-}
-
-/* ===== Content ===== */
-.content {
-  flex: 1;
-  padding: 20px;
-}
-
-/* ===== Edit Form ===== */
 .admin-edit-container {
-  max-width: 600px;
-  margin: auto;
-  background: #fff;
-  padding: 25px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  max-width: 620px;
+  background: #ffffff;
+  padding: 36px 32px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+  width: 100%;
+}
+
+.admin-edit-container h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
 }
 
 .edit-form {
   display: flex;
   flex-direction: column;
+  gap: 16px;
 }
 
 .edit-form label {
-  margin-top: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  color: #334155;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: -6px;
 }
 
-.edit-form input {
-  padding: 8px;
-  margin-top: 5px;
+.edit-form input,
+.edit-form select,
+.edit-form textarea {
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: all 0.2s ease;
+  width: 100%;
+  font-family: inherit;
 }
 
-.update-btn {
-  margin-top: 20px;
+.edit-form input:focus,
+.edit-form select:focus,
+.edit-form textarea:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.edit-form input[type="file"] {
+  background: #ffffff;
   padding: 10px;
-  background: #00d1b2;
-  border: none;
-  color: white;
-  font-size: 16px;
   cursor: pointer;
 }
 
+.update-btn {
+  margin-top: 14px;
+  padding: 14px;
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  border: none;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+}
+
 .update-btn:hover {
-  background: #00b49a;
+  background: linear-gradient(135deg, #4338ca, #3730a3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
 }
 
 .loading {
   text-align: center;
   margin-top: 50px;
+  font-size: 1rem;
+  color: #64748b;
 }
 
-/* ===== Responsive ===== */
-
-/* Tablet */
-@media (max-width: 768px) {
-  .admin-container {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-  }
-
-  .sidebar ul {
-    display: flex;
-    justify-content: space-around;
-  }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .admin-edit-container {
-    padding: 15px;
-  }
-
-  .edit-form input {
-    font-size: 14px;
+    padding: 24px 18px;
   }
 }

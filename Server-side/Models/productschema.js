@@ -20,13 +20,12 @@ const productSchema = new mongoose.Schema({
     productstatus: {
         type: Boolean,
         required: true,
-        enum:[true,false],
-        default:true
+        default: true
     },
-    image:{
+    image: {
         type: Object,
-        required:true,
+        required: true,
     }
-});
+}, { timestamps: true });
 
-module.exports = new mongoose.model('products', productSchema)
+module.exports = mongoose.model('products', productSchema);
